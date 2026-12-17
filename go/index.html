@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>토스 미니앱으로 이동 중</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;color:#333}a{color:#2d659f}</style>
+</head><body>
+<p>토스 미니앱으로 이동하고 있어요… <a id="go" href="../">바로 가기</a></p>
+<script>
+// 채널별 경유 링크: /go/?yt=gulp-penguin 처럼 '채널=앱'. GoatCounter에 /go/채널/앱 으로 1회 세고 토스 공유 링크로 넘긴다.
+// 개인정보는 보내지 않는다(GoatCounter는 쿠키 없이 경로·리퍼러·브라우저 종류만 집계).
+var APPS = {"jjan-piggy":"pcoZGcuC","gulp-penguin":"lDlXyeeu","kkobak-squirrel":"1VOQMpL3","focus-owl":"tFrYTFes","maum-weather":"xfHk8xx4","bookworm-bear":"fuluzhSu","malang-hamster":"TsHG3wIc","eonje-raccoon":"LyZ6zPhr","kokkok-jebi":"nUrzJ8X7","cookie-nyang":"dib6ORWr","breath-whale":"dd1AzOf9","bongtu-rabbit":"1hH9VezU","todak-tokki":"Jw4RpOwj","bbok-pang":"NgW8xltd","wish-star":"RZZTDpqa","card-fox":"nasUAime","pack-otter":"fnx4APdC","frosty-window":"jAXOtjix","malang-slime":"HVOInAvo","huhu-dandelion":"NUfTx8TB","eok-turtle":"LcMeyxrl"};
+var CHANNELS = ['yt', 'blog', 'threads', 'page', 'etc'];
+var q = new URLSearchParams(location.search), ch = 'etc', app = '';
+for (var i = 0; i < CHANNELS.length; i++) if (q.has(CHANNELS[i])) { ch = CHANNELS[i]; app = q.get(ch) || ''; break; }
+var code = APPS[app];
+var dest = code ? 'https://minion.toss.im/' + code : '../';
+document.getElementById('go').href = dest;
+var moved = false;
+function go() { if (!moved) { moved = true; location.replace(dest); } }
+try {
+  var img = new Image();
+  img.onload = img.onerror = go;
+  img.src = 'https://rini-apps.goatcounter.com/count?p=' + encodeURIComponent('/go/' + ch + '/' + (code ? app : 'unknown'))
+    + '&r=' + encodeURIComponent(document.referrer) + '&s=' + screen.width + '&rnd=' + Math.random().toString(36).slice(2);
+} catch (e) { go(); }
+setTimeout(go, 700);
+</script>
+</body></html>

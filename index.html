@@ -52,4 +52,11 @@ for(const b of document.querySelectorAll('button'))b.onclick=()=>{
  document.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false')
  b.setAttribute('aria-pressed','true');group=b.textContent;filter()
 }
+</script><script data-goatcounter="https://rini-apps.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+// 앱 모음에서 어떤 앱을 눌렀는지 센다(GoatCounter 이벤트 page/앱코드). 이동은 그대로 진행.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[data-id]');
+  if (a && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'page/' + a.dataset.id, event: true });
+});
 </script></html>
