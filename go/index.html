@@ -9,12 +9,12 @@
 <script>
 // 채널별 경유 링크: /go/?yt=gulp-penguin 처럼 '채널=앱'. GoatCounter에 /go/채널/앱 으로 1회 세고 토스 공유 링크로 넘긴다.
 // 개인정보는 보내지 않는다(GoatCounter는 쿠키 없이 경로·리퍼러·브라우저 종류만 집계).
-var APPS = {"jjan-piggy":"pcoZGcuC","gulp-penguin":"lDlXyeeu","kkobak-squirrel":"1VOQMpL3","focus-owl":"tFrYTFes","maum-weather":"xfHk8xx4","bookworm-bear":"fuluzhSu","malang-hamster":"TsHG3wIc","eonje-raccoon":"LyZ6zPhr","kokkok-jebi":"nUrzJ8X7","cookie-nyang":"dib6ORWr","breath-whale":"dd1AzOf9","bongtu-rabbit":"1hH9VezU","todak-tokki":"Jw4RpOwj","bbok-pang":"NgW8xltd","wish-star":"RZZTDpqa","card-fox":"nasUAime","pack-otter":"fnx4APdC","frosty-window":"jAXOtjix","malang-slime":"HVOInAvo","huhu-dandelion":"NUfTx8TB","eok-turtle":"LcMeyxrl"};
+var APPS = {"jjan-piggy":"pcoZGcuC","gulp-penguin":"lDlXyeeu","kkobak-squirrel":"1VOQMpL3","focus-owl":"tFrYTFes","maum-weather":"xfHk8xx4","bookworm-bear":"fuluzhSu","malang-hamster":"TsHG3wIc","eonje-raccoon":"LyZ6zPhr","kokkok-jebi":"nUrzJ8X7","cookie-nyang":"dib6ORWr","breath-whale":"dd1AzOf9","bongtu-rabbit":"1hH9VezU","todak-tokki":"Jw4RpOwj","bbok-pang":"NgW8xltd","wish-star":"RZZTDpqa","card-fox":"nasUAime","pack-otter":"fnx4APdC","frosty-window":"jAXOtjix","malang-slime":"HVOInAvo","huhu-dandelion":"NUfTx8TB","eok-turtle":"LcMeyxrl","nyam-monster":"ht1D5mnn","golgol-song":"https://tossminiapp.com/s/fyq4BEH7"};
 var CHANNELS = ['yt', 'blog', 'threads', 'page', 'etc'];
 var q = new URLSearchParams(location.search), ch = 'etc', app = '';
 for (var i = 0; i < CHANNELS.length; i++) if (q.has(CHANNELS[i])) { ch = CHANNELS[i]; app = q.get(ch) || ''; break; }
 var code = APPS[app];
-var dest = code ? 'https://minion.toss.im/' + code : '../';
+var dest = code ? (/^https?:/.test(code) ? code : 'https://minion.toss.im/' + code) : '../';
 document.getElementById('go').href = dest;
 var moved = false;
 function go() { if (!moved) { moved = true; location.replace(dest); } }
